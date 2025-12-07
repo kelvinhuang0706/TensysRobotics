@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天識智能 Tensys Robotics | 專業無人機解決方案</title>
+    <style>
+        /* --- 全域設定 --- */
+        :root {
+            --primary-color: #5C74B5; /* 藍紫色 */
+            --accent-color: #4FB698;  /* 青綠色 */
+            --dark-bg: #1a1a1a;
+            --light-bg: #f9f9f9;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, 'Microsoft JhengHei', sans-serif;
+            -webkit-tap-highlight-color: transparent; /* 移除手機點擊時的藍色高亮 */
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            overflow-x: hidden; /* 防止水平卷軸 */
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- 導覽列 --- */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            z-index: 1001; /* 確保 Logo 在手機選單之上 */
+        }
+
+        .logo img {
+            height: 40px; 
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .lang-btn {
+            padding: 5px 15px;
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: transparent;
+            transition: 0.3s;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* 手機版漢堡選單按鈕 (預設隱藏) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Hero 區塊 --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(26,26,26,0.9), rgba(26,26,26,0.7)), url('https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #a8e6cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            color: var(--white);
+            border-radius: 50px;
+            transition: transform 0.3s;
+            font-weight: bold;
+        }
+
+        /* --- 通用區塊 --- */
+        section { padding: 80px 0; }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            margin: 15px auto 0;
+        }
+
+        /* --- 關於我們 --- */
+        #about { background-color: var(--white); }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text { flex: 1; min-width: 300px; }
+        .about-image { flex: 1; min-width: 300px; }
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* --- 產品介紹 (輪播) --- */
+        #products { background-color: var(--light-bg); }
+
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            touch-action: pan-y; /* 允許垂直滾動，水平滑動交給 JS */
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            text-align: center;
+            background: #fff;
+        }
+
+        .carousel-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info { padding: 25px; background: #fff; }
+        .product-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        .product-info p { color: #666; }
+
+        .carousel-slide.active { display: block; animation: fade 0.8s; }
+        @keyframes fade { from {opacity: .6} to {opacity: 1} }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 40%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        .next { right: 0; border-radius: 3px 0 0 3px; }
+        
+        /* 手機版箭頭加大 */
+        @media (hover: none) {
+            .prev, .next { padding: 20px; background-color: rgba(0,0,0,0.5); }
+        }
+
+        /* --- 服務項目 --- */
+        #services { background-color: var(--white); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: -webkit-linear-gradient(45deg, var(--accent-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- 聯絡方式 --- */
+        #contact { background-color: var(--dark-bg); color: var(--white); }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .contact-info, .contact-form { flex: 1; min-width: 300px; }
+        .contact-item { display: flex; align-items: center; margin-bottom: 20px; }
+        .contact-item span { margin-left: 15px; }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 5px;
+            background: #333;
+            color: #fff;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+        
+        /* --- RWD 行動裝置優化重點 --- */
+        @media (max-width: 768px) {
+            /* 1. 導覽列變為漢堡選單 */
+            .hamburger { display: block; }
+
+            .nav-links {
+                position: fixed;
+                right: -100%; /* 預設隱藏在右側 */
+                top: 80px;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                flex-direction: column;
+                justify-content: flex-start;
+                width: 100%;
+                padding-top: 50px;
+                transition: right 0.4s ease;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                right: 0; /* 滑入顯示 */
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-links a {
+                font-size: 1.2rem;
+                display: block;
+                padding: 10px 0;
+            }
+
+            /* 漢堡按鈕動畫效果 */
+            .hamburger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .hamburger.toggle .line2 { opacity: 0; }
+            .hamburger.toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+
+            /* 2. 版面與間距調整 */
+            section { padding: 50px 0; } /* 縮小區塊間距 */
+            
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-content p { font-size: 1rem; }
+            
+            /* 3. 修正圖片與容器寬度，防止跑版 */
+            .about-text, .about-image, .contact-info, .contact-form {
+                min-width: 100%; /* 強制佔滿寬度 */
+            }
+
+            /* 4. 輪播圖高度在手機上縮小，避免佔滿全螢幕 */
+            .carousel-slide img {
+                height: 300px; 
+            }
+            
+            /* 調整箭頭位置 */
+            .prev, .next { top: 35%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="logo.png" alt="Tensys Logo"> 
+                    Tensys Robotics
+                </a>
+                
+                <div class="hamburger" id="hamburger-btn">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#about" data-lang="nav-about">關於我們</a></li>
+                    <li><a href="#products" data-lang="nav-products">產品介紹</a></li>
+                    <li><a href="#services" data-lang="nav-services">服務項目</a></li>
+                    <li><a href="#contact" data-lang="nav-contact">聯絡我們</a></li>
+                    <li><button id="lang-btn" class="lang-btn">English</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1 data-lang="hero-title">賦能天空，智領未來</h1>
+            <p data-lang="hero-desc">天識智能 Tensys Robotics - 提供最先進的無人機解決方案與智慧巡檢服務</p>
+            <a href="#contact" class="btn" data-lang="hero-btn">立即諮詢</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title" data-lang="about-title">關於天識智能</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 data-lang="about-sub">科技與飛行的完美結合</h3>
+                    <p data-lang="about-p1">天識智能 (Tensys Robotics) 致力於無人機技術的創新與應用。我們專注於整合 AI 智能辨識與高效能載具，為客戶提供全方位的空中解決方案。</p>
+                    <br>
+                    <p data-lang="about-p2">無論是硬體銷售、客製化改裝，還是專業的飛行服務，我們都秉持著「精準、安全、創新」的核心價值，協助企業透過無人機技術提升營運效率。</p>
+                </div>
+                <div class="about-image">
+                    <img src="logo.png" alt="About Tensys">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title" data-lang="prod-title">核心產品</h2>
+            
+            <div class="carousel-container" id="carousel-container">
+                
+                <div class="carousel-slide active">
+                    <a href="https://www.youtube.com/watch?v=d-QpmneVuYo" target="_blank" class="carousel-link">
+                        <img src="skysim.png" alt="SkySim">
+                        <div class="product-info">
+                            <h3 data-lang="prod-1-title">SkySim 無人機模擬器</h3>
+                            <p data-lang="prod-1-desc">高擬真物理引擎與環境模擬，為駕駛員提供零風險的專業飛行訓練場景，支援多種天候與任務模組。</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="carousel-slide">
+                    <a href="#" target="_blank" class="carousel-link">
+                        <img src="skycortex.png" alt="SkyCortex">
+                        <div class="product-info">
+                            <h3 data-lang="prod-2-title">SkyCortex 地面導控系統</h3>
+                            <p data-lang="prod-2-desc">直覺式任務規劃與即時圖傳監控，提供SDK整合與開發服務，讓複雜的無人機隊管理變得簡單高效。</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="carousel-slide">
+                    <a href="#" target="_blank" class="carousel-link">
+                        <img src="gemini.png" alt="Gemini-X4">
+                        <div class="product-info">
+                            <h3 data-lang="prod-3-title">Gemini-X4 無人機</h3>
+                            <p data-lang="prod-3-desc">高性能四旋翼平台，搭載多項避障與雙鏈路通訊系統，可彈性搭載各類感測器與AI飛行模式，滿足多樣化任務需求。</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="carousel-slide">
+                    <a href="#" target="_blank" class="carousel-link">
+                        <img src="orion.png" alt="Orion">
+                        <div class="product-info">
+                            <h3 data-lang="prod-4-title">Orion 巡檢考照機</h3>
+                            <p data-lang="prod-4-desc">專為考照訓練與設施巡檢設計，擁有極佳的懸停穩定性與抗風性能，是專業飛手的最佳入門夥伴。</p>
+                        </div>
+                    </a>
+                </div>
+
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title" data-lang="serv-title">專業服務</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✈️</div>
+                    <h3 data-lang="serv-1-title">無人機載具販售</h3>
+                    <p data-lang="serv-1-desc">代理國際知名品牌與自家研發機種，並提供完善的售後保固與技術諮詢。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3 data-lang="serv-2-title">智慧巡檢服務</h3>
+                    <p data-lang="serv-2-desc">利用無人機進行橋樑、電塔、太陽能板等設施檢測，降低人員風險。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3 data-lang="serv-3-title">客製化開發</h3>
+                    <p data-lang="serv-3-desc">針對特殊任務需求，提供無人機掛載設備與軟體系統的客製化開發。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color:white" data-lang="contact-title">聯絡我們</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 data-lang="contact-sub">與我們聯繫</h3>
+                    <p data-lang="contact-desc">如果您有任何產品需求或合作提案，歡迎填寫表單或透過以下方式聯繫。</p>
+                    <br>
+                    <div class="contact-item">
+                        <span>📧 service@tensys-robotics.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📞 (07) 554-0178</span>
+                    </div>
+                    <div class="contact-item">
+                        <span data-lang="contact-addr">📍 高雄市三民區鼎新路210號</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" data-ph-key="ph-name" placeholder="您的姓名" required>
+                        <input type="email" data-ph-key="ph-email" placeholder="電子郵件" required>
+                        <textarea rows="5" data-ph-key="ph-msg" placeholder="請輸入您的訊息..." required></textarea>
+                        <button type="submit" data-lang="form-btn">發送訊息</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 天識智能股份有限公司 Tensys Robotics. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 1. 輪播功能 (基本切換)
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        let autoSlide = setInterval(function() {
+            plusSlides(1);
+        }, 5000);
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("carousel-slide");
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+                slides[i].classList.remove("active");
+            }
+            
+            slides[slideIndex-1].style.display = "block";  
+            slides[slideIndex-1].classList.add("active");
+        }
+
+        // 2. 多語言切換功能
+        const translations = {
+            "nav-about": { zh: "關於我們", en: "About Us" },
+            "nav-products": { zh: "產品介紹", en: "Products" },
+            "nav-services": { zh: "服務項目", en: "Services" },
+            "nav-contact": { zh: "聯絡我們", en: "Contact" },
+
+            "hero-title": { zh: "賦能天空，智領未來", en: "Empowering the Sky, Leading the Future" },
+            "hero-desc": { zh: "天識智能 Tensys Robotics - 提供最先進的無人機解決方案與智慧巡檢服務", en: "Tensys Robotics - Providing advanced UAV solutions and intelligent inspection services." },
+            "hero-btn": { zh: "立即諮詢", en: "Contact Us" },
+
+            "about-title": { zh: "關於天識智能", en: "About Tensys Robotics" },
+            "about-sub": { zh: "科技與飛行的完美結合", en: "The Perfect Fusion of Tech & Flight" },
+            "about-p1": { zh: "天識智能 (Tensys Robotics) 致力於無人機技術的創新與應用。我們專注於整合 AI 智能辨識與高效能載具，為客戶提供全方位的空中解決方案。", en: "Tensys Robotics is dedicated to UAV innovation. We integrate AI recognition with high-performance vehicles to provide comprehensive aerial solutions." },
+            "about-p2": { zh: "無論是硬體銷售、客製化改裝，還是專業的飛行服務，我們都秉持著「精準、安全、創新」的核心價值，協助企業透過無人機技術提升營運效率。", en: "From hardware sales and custom modifications to professional flight services, we uphold our core values of 'Precision, Safety, and Innovation' to help enterprises enhance efficiency." },
+
+            "prod-title": { zh: "核心產品", en: "Core Products" },
+            "prod-1-title": { zh: "SkySim 無人機模擬器", en: "SkySim Simulator" },
+            "prod-1-desc": { zh: "高擬真物理引擎與環境模擬，為駕駛員提供零風險的專業飛行訓練場景，支援多種天候與任務模組。", en: "High-fidelity physics engine and environmental simulation, providing zero-risk professional training scenarios with various weather and mission modules." },
+            "prod-2-title": { zh: "SkyCortex 地面導控系統", en: "SkyCortex GCS" },
+            "prod-2-desc": { zh: "直覺式任務規劃與即時圖傳監控，提供SDK整合與開發服務，讓複雜的無人機隊管理變得簡單高效。", en: "Intuitive mission planning and real-time monitoring. Offers SDK integration to make complex drone fleet management simple and efficient." },
+            "prod-3-title": { zh: "Gemini-X4 無人機", en: "Gemini-X4 Drone" },
+            "prod-3-desc": { zh: "高性能四旋翼平台，搭載多項避障與雙鏈路通訊系統，可彈性搭載各類感測器與AI飛行模式，滿足多樣化任務需求。", en: "High-performance quadcopter platform with obstacle avoidance and dual-link comms. Flexible sensor payload options for diverse missions." },
+            "prod-4-title": { zh: "Orion 巡檢考照機", en: "Orion Inspection Drone" },
+            "prod-4-desc": { zh: "專為考照訓練與設施巡檢設計，擁有極佳的懸停穩定性與抗風性能，是專業飛手的最佳入門夥伴。", en: "Designed for license training and facility inspection. Features excellent hovering stability and wind resistance. The best partner for professional pilots." },
+
+            "serv-title": { zh: "專業服務", en: "Professional Services" },
+            "serv-1-title": { zh: "無人機載具販售", en: "UAV Sales" },
+            "serv-1-desc": { zh: "代理國際知名品牌與自家研發機種，並提供完善的售後保固與技術諮詢。", en: "Distributor of international brands and proprietary models, providing complete after-sales warranty and technical consultation." },
+            "serv-2-title": { zh: "智慧巡檢服務", en: "Smart Inspection" },
+            "serv-2-desc": { zh: "利用無人機進行橋樑、電塔、太陽能板等設施檢測，降低人員風險。", en: "Drone inspections for bridges, pylons, and solar panels to reduce personnel risk and improve efficiency." },
+            "serv-3-title": { zh: "客製化開發", en: "Custom Development" },
+            "serv-3-desc": { zh: "針對特殊任務需求，提供無人機掛載設備與軟體系統的客製化開發。", en: "Customized development of drone payloads and software systems for specialized mission requirements." },
+
+            "contact-title": { zh: "聯絡我們", en: "Contact Us" },
+            "contact-sub": { zh: "與我們聯繫", en: "Get in Touch" },
+            "contact-desc": { zh: "如果您有任何產品需求或合作提案，歡迎填寫表單或透過以下方式聯繫。", en: "If you have any product inquiries or cooperation proposals, please fill out the form or contact us below." },
+            "contact-addr": { zh: "📍 高雄市三民區鼎新路210號", en: "📍 No. 210, Dingxin Rd., Sanmin Dist., Kaohsiung City" },
+            "form-btn": { zh: "發送訊息", en: "Send Message" },
+
+            // Placeholders
+            "ph-name": { zh: "您的姓名", en: "Your Name" },
+            "ph-email": { zh: "電子郵件", en: "Email Address" },
+            "ph-msg": { zh: "請輸入您的訊息...", en: "Enter your message..." }
+        };
+
+        let currentLang = 'zh';
+        const langBtn = document.getElementById('lang-btn');
+
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            updateLanguage();
+        });
+
+        function updateLanguage() {
+            langBtn.textContent = currentLang === 'zh' ? 'English' : '中文';
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[key]) el.textContent = translations[key][currentLang];
+            });
+            document.querySelectorAll('[data-ph-key]').forEach(el => {
+                const key = el.getAttribute('data-ph-key');
+                if (translations[key]) el.setAttribute('placeholder', translations[key][currentLang]);
+            });
+        }
+
+        // 3. 連結檢查功能 (無連結則跳出提示)
+        document.querySelectorAll('.carousel-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const hrefVal = this.getAttribute('href');
+                if (!hrefVal || hrefVal === "#" || hrefVal === "") {
+                    e.preventDefault();
+                    if (currentLang === 'zh') {
+                        alert("該產品即將上線，敬請期待！");
+                    } else {
+                        alert("Product coming soon, stay tuned!");
+                    }
+                }
+            });
+        });
+
+        // 4. 手機版漢堡選單切換
+        const hamburger = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+        const links = document.querySelectorAll('.nav-links li');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('toggle');
+        });
+
+        // 點擊選單項目後自動收合選單
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('toggle');
+            });
+        });
+
+        // 5. 新增：手機滑動 (Swipe) 切換輪播圖
+        const slider = document.getElementById('carousel-container');
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        slider.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        slider.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, {passive: true});
+
+        function handleGesture() {
+            // 向左滑 (下一張)
+            if (touchEndX < touchStartX - 50) {
+                plusSlides(1);
+            }
+            // 向右滑 (上一張)
+            if (touchEndX > touchStartX + 50) {
+                plusSlides(-1);
+            }
+        }
+    </script>
+
+</body>
+</html>
